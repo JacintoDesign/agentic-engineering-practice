@@ -100,4 +100,88 @@ describe('Project endpoints', () => {
     const check = await request(app).get(`/projects/${projectId}`);
     expect(check.status).toBe(404);
   });
+
+  test('POST /projects returns 400 when name is blank', async () => {
+    const res = await request(app).post('/projects').send({ name: '   ' });
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ error: 'name is required' });
+  });
+
+  test('POST /projects stores the description and owner', async () => {
+    const res = await request(app)
+      .post('/projects')
+      .send({ name: 'Owned', description: 'Has an owner', owner_id: 1 });
+    expect(res.body.description).toBe('Has an owner');
+    expect(res.body.owner_id).toBe(1);
+  });
+
+  test('POST /projects returns 500 when the owner does not exist', async () => {
+    const res = await request(app).post('/projects').send({ name: 'Orphan', owner_id: 99999 });
+    expect(res.status).toBe(500);
+    expect(res.body.error).toBeDefined();
+  });
+
+  test('GET /projects/:id returns zeroed stats for a project with no tasks', async () => {
+    const created = await request(app).post('/projects').send({ name: 'Empty' });
+    const res = await request(app).get(`/projects/${created.body.id}`);
+    expect(res.body.stats).toEqual({ total: 0, active: 0, completed: 0, archived: 0 });
+  });
+
+  test('GET /projects/:id counts tasks by status', async () => {
+    const created = await request(app).post('/projects').send({ name: 'Mixed' });
+    const projectId = created.body.id;
+    const a = await request(app).post('/tasks').send({ title: 'A', project_id: projectId });
+    const b = await request(app).post('/tasks').send({ title: 'B', project_id: projectId });
+    await request(app).post('/tasks').send({ title: 'C', project_id: projectId });
+    await request(app).put(`/tasks/${a.body.id}`).send({ status: 'completed' });
+    await request(app).put(`/tasks/${b.body.id}`).send({ status: 'archived' });
+
+    const res = await request(app).get(`/projects/${projectId}`);
+    expect(res.body.stats).toEqual({ total: 3, active: 1, completed: 1, archived: 1 });
+  });
+
+  test('PUT /projects/:id keeps fields that are not sent', async () => {
+    const created = await request(app)
+      .post('/projects')
+      .send({ name: 'Partial', description: 'Keep me', owner_id: 1 });
+    const res = await request(app)
+      .put(`/projects/${created.body.id}`)
+      .send({ name: 'Renamed' });
+    expect(res.status).toBe(200);
+    expect(res.body.name).toBe('Renamed');
+    expect(res.body.description).toBe('Keep me');
+    expect(res.body.owner_id).toBe(1);
+  });
+
+  test('PUT /projects/:id returns 404 for unknown project', async () => {
+    const res = await request(app).put('/projects/99999').send({ name: 'Ghost' });
+    expect(res.status).toBe(404);
+    expect(res.body).toEqual({ error: 'Project not found' });
+  });
+
+  test('DELETE /projects/:id returns 401 without an API key', async () => {
+    const created = await request(app).post('/projects').send({ name: 'Protected' });
+    const res = await request(app).delete(`/projects/${created.body.id}`);
+    expect(res.status).toBe(401);
+    expect(res.body).toEqual({ error: 'Unauthorized' });
+
+    const check = await request(app).get(`/projects/${created.body.id}`);
+    expect(check.status).toBe(200);
+  });
+
+  test('DELETE /projects/:id returns 404 for unknown project', async () => {
+    const res = await request(app).delete('/projects/99999').set('x-api-key', 'dev-key');
+    expect(res.status).toBe(404);
+    expect(res.body).toEqual({ error: 'Project not found' });
+  });
+
+  test('DELETE /projects/:id returns 500 when the project still has tasks', async () => {
+    const created = await request(app).post('/projects').send({ name: 'In use' });
+    await request(app).post('/tasks').send({ title: 'Blocker', project_id: created.body.id });
+    const res = await request(app)
+      .delete(`/projects/${created.body.id}`)
+      .set('x-api-key', 'dev-key');
+    expect(res.status).toBe(500);
+    expect(res.body.error).toBeDefined();
+  });
 });
