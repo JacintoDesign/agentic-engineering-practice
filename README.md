@@ -27,7 +27,13 @@ The server starts on port 3000. Visit `http://localhost:3000/health` to confirm 
 | Projects | `/projects` |
 | Tasks | `/tasks` |
 | Comments | `/tasks/:id/comments` |
-| Tags | `/tags` |
+| Tags | `/tags`, `/tasks/:id/tags` |
+
+---
+
+## Project layout
+
+The code lives under `src/`, layered as routes → services → queries (`src/routes/`, `src/services/`, `src/db/queries/`). See `CLAUDE.md` for the full layout.
 
 ---
 

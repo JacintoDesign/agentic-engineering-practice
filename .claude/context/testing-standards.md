@@ -4,7 +4,7 @@ Follow these instructions whenever you write or change tests.
 
 ## Rules
 
-1. **Name test files `<resource>.test.js`, in lowercase**: `tests/tasks.test.js`, `tests/comments.test.js`. Do not copy the older names in `tests/` (`userTest.js`, `test-projects.js`); those are a known inconsistency.
+1. **Name test files `<resource>.test.js`, in lowercase**: `tests/tasks.test.js`, `tests/comments.test.js`. Jest only runs files matching `tests/*.test.js`, so any other name silently will not run.
 2. **Use Jest and supertest against an in-memory SQLite database.** Tests must not depend on `taskr.db`, a running server, seed data, or any other external setup.
 3. **Cover the happy path and at least two error cases for each endpoint.** Typical error cases: missing or invalid required field (400), unknown id (404), duplicate value (409), missing or wrong API key (401).
 4. **Write test descriptions in plain English that say what the endpoint does**, not how it is implemented.
@@ -22,15 +22,15 @@ Describe behaviour a client of the API would recognise.
 
 ## Setup pattern
 
-`DB.js` opens `:memory:` when `NODE_ENV` is `test`, so set it **before** requiring the app. Create the schema once, and clear all tables before each test (child tables first, because foreign keys are enforced).
+`src/db/connection.js` opens `:memory:` when `NODE_ENV` is `test`, so set it **before** requiring the app. Create the schema once, and clear all tables before each test (child tables first, because foreign keys are enforced).
 
 ```js
 process.env.NODE_ENV = 'test';
 
 const request = require('supertest');
-const app = require('../index');
-const { db } = require('../DB');
-const { createSchema } = require('./schema');
+const app = require('../src/index');
+const { db } = require('../src/db/connection');
+const { createSchema } = require('../src/db/schema');
 
 beforeAll(() => {
   createSchema(db);
