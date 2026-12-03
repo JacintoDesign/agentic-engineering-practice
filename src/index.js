@@ -3,6 +3,7 @@ const { PORT } = require('./utils/constants');
 const router = require('./routes/legacy');
 const { usersRouter } = require('./routes/users');
 const { projectsRouter } = require('./routes/projects');
+const { tasksRouter } = require('./routes/tasks');
 const { requestLogger } = require('./middleware/request-logger');
 const { errorHandler } = require('./middleware/error-handler');
 
@@ -24,6 +25,7 @@ app.post('/webhooks/task-update', (req, res) => {
 
 app.use('/users', usersRouter);
 app.use('/projects', projectsRouter);
+app.use('/tasks', tasksRouter);
 app.use(router);
 app.use(errorHandler);
 
