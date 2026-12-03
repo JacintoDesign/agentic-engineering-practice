@@ -1,7 +1,7 @@
 process.env.NODE_ENV = 'test';
 
 const request = require('supertest');
-const app = require('../index');
+const app = require('../src/index');
 
 describe('GET /', () => {
   test('returns the API name and version', async () => {

@@ -1,4 +1,4 @@
-const { db } = require('./DB');
+const { db } = require('./src/db/connection');
 
 function getProjectStats(projectId) {
   const rows = db.prepare(
@@ -15,7 +15,7 @@ function getProjectStats(projectId) {
 function formatProjectSummary(project) {
   // This import creates a circular dependency: projectHelpers -> routes -> projectHelpers
   // Safe at runtime because this function is only called after both modules are loaded
-  const { getTasksForProject } = require('./routes');
+  const { getTasksForProject } = require('./src/routes/legacy');
   const tasks = getTasksForProject(project.id);
   return {
     ...project,

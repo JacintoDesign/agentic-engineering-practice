@@ -12,12 +12,12 @@
 
 const express = require('express');
 const router = express.Router();
-const { db } = require('./DB');
-const { authenticate } = require('./auth');
-const UserController = require('./UserController');
-const { getTasks, getTaskById } = require('./get-tasks');
-const { validateEmail, isNonEmptyString } = require('./utils');
-const { VALID_TASK_STATUSES } = require('./misc/constants');
+const { db } = require('../db/connection');
+const { authenticate } = require('../middleware/auth');
+const UserController = require('../../UserController');
+const { getTasks, getTaskById } = require('../../get-tasks');
+const { validateEmail, isNonEmptyString } = require('../utils/validation');
+const { VALID_TASK_STATUSES } = require('../utils/constants');
 
 // ─── Health ──────────────────────────────────────────────────────────────────
 
@@ -108,7 +108,7 @@ router.get('/projects/:id', (req, res) => {
   if (!project) return res.status(404).json({ error: 'Project not found' });
 
   // Lazy require to avoid circular dependency at module load time
-  const { getProjectStats } = require('./projectHelpers');
+  const { getProjectStats } = require('../../projectHelpers');
   const stats = getProjectStats(id);
   res.json({ ...project, stats });
 });
