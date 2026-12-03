@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Taskr API — a REST API for task management (users, projects, tasks, comments, tags). Node.js, Express 5, SQLite via `better-sqlite3`, Jest + supertest. CommonJS modules, no build step, no linter or formatter configured.
 
-The code is layered under `src/`: **routes call services, services call queries.** File names are kebab-case.
+The code is layered under `src/`; see Folder structure and Naming conventions below.
 
 ## Context files
 
@@ -47,7 +47,7 @@ npx jest tests/users.test.js -t "returns 409 when email already exists"
 
 Environment variables: `PORT` (default 3000), `DB_PATH` (default `taskr.db`), `API_KEY` (default `dev-key`), `NODE_ENV=test` (switches the DB to `:memory:`).
 
-## Architecture
+## Folder structure
 
 ```
 src/
@@ -63,6 +63,24 @@ src/
   utils/          constants.js, validation.js, pagination.js, http-error.js
 tests/            <resource>.test.js
 ```
+
+Dependencies point one way, and each layer talks only to the one below it:
+
+1. **Routes call services.** A handler in `src/routes/` parses the request, calls one service function and sends the response.
+2. **Services call queries.** A function in `src/services/` validates, applies business rules and calls functions in `src/db/queries/`.
+3. **Queries call the database connection.** A function in `src/db/queries/` runs prepared statements on `db` from `src/db/connection.js`. Nothing else touches `db`.
+
+There are no `.js` files in the repo root. New code goes in the layer it belongs to, in the file for its resource.
+
+## Naming conventions
+
+- **All files and directories use kebab-case**: `error-handler.js`, `request-logger.js`, `http-error.js`. No camelCase, PascalCase or snake_case file names.
+- **A resource uses the same lowercase plural file name in every layer**: `src/routes/tasks.js`, `src/services/tasks.js`, `src/db/queries/tasks.js`. The directory says which layer it is, so no suffixes such as `-service` or `-controller`.
+- **Test files are `tests/<resource>.test.js`**, matching the resource file name: `tests/tasks.test.js`.
+- **Routers are named exports ending in `Router`**: `tasksRouter`, `taskTagsRouter`.
+- **Identifiers in code are camelCase; request and response fields are snake_case**, matching the column names.
+
+## Architecture
 
 **Request flow.** `src/index.js` builds the Express app (JSON body parser → `requestLogger` → routers → `errorHandler`) and exports it without listening unless run directly, which is how supertest uses it.
 
@@ -95,7 +113,7 @@ The two nested routers are created with `mergeParams: true`, so `req.params.id` 
 
 ## Known behaviour gaps
 
-These were kept as-is by the refactor and are pinned by tests. Changing one is a behaviour change, not a cleanup:
+These are pinned by tests. Changing one is a behaviour change, not a cleanup:
 
 - `PUT /users/:id` does not validate the email and returns 500 (not 409) on a duplicate.
 - `DELETE /tasks/:id` requires no API key.
