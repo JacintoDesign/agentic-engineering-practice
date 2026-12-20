@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && [ ! -L .codex/hook.log ] && printf '%s — files modified: %s\\n' \"$(date '+%Y-%m-%d %H:%M:%S')\" \"$(git --no-optional-locks -c core.quotePath=false status --porcelain=v1 --no-renames --untracked-files=all | cut -c4- | tr '\\n' ' ')\" >> .codex/hook.log",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

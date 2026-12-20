@@ -1,0 +1,5 @@
+node_modules/
+taskr.db
+taskr.db-*
+
+/.codex/hook.log
