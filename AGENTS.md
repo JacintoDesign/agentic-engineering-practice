@@ -14,8 +14,7 @@
 | 编写测试、诊断失败或运行验证 | [测试与验证](context/testing.md) |
 | 身份认证、授权、敏感数据或其他安全问题 | [安全](context/security.md) |
 | Git 分支、提交、推送、PR 或回滚 | [Git 工作流](context/git-workflow.md) |
-
-当前无前端。首次引入前端时，根据实际技术栈创建 `context/frontend.md` 并将其加入上表。此后开发前端时按需读取该文档。
+| Todo 页面、样式与原生 JavaScript | [前端](context/frontend.md) |
 
 架构或开发规范发生重大变化时，在同一任务中同步更新相关文档和本索引，检查相对链接。每项细则集中维护在所属文档，其他文档通过链接引用。区分已实现行为、强制规则与改进建议。
 

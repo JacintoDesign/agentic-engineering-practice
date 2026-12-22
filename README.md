@@ -57,3 +57,11 @@ Tests use Jest and supertest. The test suite runs against an in-memory database 
 npm test
 npm run test:watch
 ```
+
+## Standalone Todo demo
+
+After installing dependencies, run `node server.js` and open http://localhost:3000. Run it separately from Taskr because both use port 3000 by default. The demo needs no build or database. Tasks are shared in memory and reset on restart.
+
+- `GET /tasks` returns the task array.
+- `POST /tasks` accepts JSON such as `{"title":"Buy milk","priority":"medium"}` and returns the new task with an ID (201). Priority must be low, medium or high.
+- `DELETE /tasks/:id` returns `{"deleted":true}` (200).

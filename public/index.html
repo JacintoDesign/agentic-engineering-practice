@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的任务</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="todo.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><strong>✓ &nbsp; TODO</strong><h1>我的清单</h1></div>
+      <svg viewBox="0 0 200 100" width="180" aria-hidden="true">
+        <circle cx="119" cy="40" r="28" fill="#ffbd57"/>
+        <path d="M32 94Q112 6 196 94Z" fill="#a9cd9d"/>
+        <path d="M0 94Q50 33 136 94Z" fill="#31856c"/>
+        <path d="M95 94Q150 48 200 94Z" fill="#18564b"/>
+        <path d="M36 29q7 0 10 6q2-6 10-6M56 15q5 0 7 4q2-4 7-4" fill="none" stroke="#19483e" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </header>
+    <form>
+      <input name="title" aria-label="任务标题" placeholder="添加一项任务…" required pattern=".*\S.*" autocomplete="off">
+      <select name="priority" aria-label="优先级">
+        <option value="low">低 · low</option>
+        <option value="medium" selected>中 · medium</option>
+        <option value="high">高 · high</option>
+      </select>
+      <button disabled>＋ 添加</button>
+    </form>
+    <p role="alert"></p>
+    <h2>任务列表 <span id="count"></span></h2>
+    <ul aria-live="polite"></ul>
+    <p id="status">加载中…</p>
+    <template>
+      <li>
+        <span></span><small></small>
+        <button type="button" title="删除任务">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>
+          </svg>
+        </button>
+      </li>
+    </template>
+  </main>
+</body>
+</html>
