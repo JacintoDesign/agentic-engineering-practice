@@ -17,10 +17,15 @@ form button:hover { background: #124f40; }
 button:disabled { opacity: .55; }
 h2 { font-size: 17px; margin: 36px 0 14px; }
 #count { font-size: 14px; background: #dcece1; padding: 2px 9px; border-radius: 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.filters button { padding: 10px 14px; background: #e8efe6; font-size: 14px; }
+.filters button:hover { background: #dcece1; }
+.filters button[aria-pressed=true] { background: #176550; color: white; }
+li[hidden], ul[hidden] { display: none; }
 ul { padding: 0 20px; margin: 0; }
 ul:empty, p:empty { display: none; }
 li { padding: 14px 0; }
-li + li { border-top: 1px solid #e9eee7; }
+li:not([hidden]) ~ li { border-top: 1px solid #e9eee7; }
 li span { flex: 1; overflow-wrap: anywhere; }
 small { padding: 5px 12px; border-radius: 20px; font-weight: 600; }
 .high { background: #ffe5df; color: #a53927; }

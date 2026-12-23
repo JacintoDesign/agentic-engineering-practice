@@ -31,6 +31,12 @@
     </form>
     <p role="alert"></p>
     <h2>任务列表 <span id="count"></span></h2>
+    <div class="filters" role="group" aria-label="按优先级筛选">
+      <button type="button" value="all" aria-pressed="true">All</button>
+      <button type="button" value="high" aria-pressed="false">High</button>
+      <button type="button" value="medium" aria-pressed="false">Medium</button>
+      <button type="button" value="low" aria-pressed="false">Low</button>
+    </div>
     <ul aria-live="polite"></ul>
     <p id="status">加载中…</p>
     <template>
